@@ -1,6 +1,6 @@
 // Offline cache for the trainer. The version changes on every build, so updates replace the old cache.
 // Only this trainer's caches (prefix "endo-trainer-") are ever deleted.
-const CACHE = "endo-trainer-239bbdf143";
+const CACHE = "endo-trainer-20261204a";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("endo-trainer-") && k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
